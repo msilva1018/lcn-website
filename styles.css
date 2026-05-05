@@ -1,0 +1,123 @@
+:root {
+  --lcn-primary: #617EB5;
+  --lcn-accent: #014083;
+  --lcn-white: #ffffff;
+  --lcn-light: #9AAFD4;
+  --lcn-slate: #2d3a4f;
+  --lcn-gray: #6b7280;
+  --lcn-bg: #f8fafc;
+}
+
+body {
+  font-family: 'Raleway', sans-serif;
+}
+
+/* Underline-grow nav effect */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--lcn-accent);
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Form input focus states */
+.form-input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-input:focus {
+  border-color: var(--lcn-primary);
+  box-shadow: 0 0 0 3px rgba(97, 126, 181, 0.15);
+}
+
+/* Subtle grid pattern for hero backgrounds */
+.grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(97, 126, 181, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(97, 126, 181, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.grid-pattern-light {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Diagonal accent stripes */
+.diag-pattern {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(97, 126, 181, 0.04),
+    rgba(97, 126, 181, 0.04) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+/* Reveal-on-scroll animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Card lift utility */
+.card-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(1, 64, 131, 0.15);
+}
+
+/* Decorative section accent line */
+.accent-line {
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background: var(--lcn-primary);
+  vertical-align: middle;
+}
+
+/* Insights card image placeholder gradient */
+.gradient-card-1 {
+  background: linear-gradient(135deg, #617EB5 0%, #014083 100%);
+}
+.gradient-card-2 {
+  background: linear-gradient(135deg, #9AAFD4 0%, #617EB5 100%);
+}
+.gradient-card-3 {
+  background: linear-gradient(135deg, #014083 0%, #2d3a4f 100%);
+}
+.gradient-card-4 {
+  background: linear-gradient(135deg, #6b7280 0%, #014083 100%);
+}
